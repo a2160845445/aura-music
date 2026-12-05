@@ -1,0 +1,36 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aura-music-relay",
+  "main": "worker.js",
+  "compatibility_date": "2025-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*",
+      "/health",
+      "/audius/*"
+    ]
+  },
+  "routes": [
+    {
+      "pattern": "music.zhuofan.cc.cd",
+      "zone_name": "zhuofan.cc.cd",
+      "custom_domain": true
+    },
+    {
+      "pattern": "music-relay.zhuofan.cc.cd",
+      "zone_name": "zhuofan.cc.cd",
+      "custom_domain": true
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --accent: #FA243C;
+  --accent-hover: #E01D34;
+  --accent-soft: rgba(250, 36, 60, 0.12);
+
+  --bg-app: #FFFFFF;
+  --bg-subtle: #F5F5F7;
+  --bg-sidebar: rgba(245, 245, 247, 0.78);
+  --bg-topbar: rgba(255, 255, 255, 0.78);
+  --bg-capsule: rgba(242, 242, 247, 0.92);
+  --bg-card: #FFFFFF;
+  --bg-card-hover: rgba(0, 0, 0, 0.045);
+
+  --text-primary: #1D1D1F;
+  --text-secondary: #6E6E73;
+  --text-tertiary: #86868B;
+
+  --border-hairline: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --shadow-cover: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+
+.dark {
+  --accent: #FA2D48;
+  --accent-hover: #FF455E;
+  --accent-soft: rgba(250, 45, 72, 0.18);
+
+  --bg-app: #1C1C1E;
+  --bg-subtle: #141416;
+  --bg-sidebar: rgba(34, 34, 38, 0.72);
+  --bg-topbar: rgba(28, 28, 30, 0.78);
+  --bg-capsule: rgba(58, 58, 62, 0.65);
+  --bg-card: #252528;
+  --bg-card-hover: rgba(255, 255, 255, 0.07);
+
+  --text-primary: #F5F5F7;
+  --text-secondary: #A1A1A6;
+  --text-tertiary: #6E6E73;
+
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --shadow-cover: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-family: var(--font-apple);
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.apple-glass {
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+}
+
+/* 苹果风极细半透明滚动条 */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 134, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 134, 0.48);
+}
+
+/* Apple Music 沉浸式动态流体光晕动画 */
+@keyframes auraOrbitA {
+  0% { transform: translate(-10%, -10%) scale(1) rotate(0deg); }
+  50% { transform: translate(12%, 8%) scale(1.18) rotate(120deg); }
+  100% { transform: translate(-10%, -10%) scale(1) rotate(360deg); }
+}
+
+@keyframes auraOrbitB {
+  0% { transform: translate(15%, 10%) scale(1.1) rotate(0deg); }
+  50% { transform: translate(-14%, -6%) scale(0.95) rotate(-140deg); }
+  100% { transform: translate(15%, 10%) scale(1.1) rotate(-360deg); }
+}
+
+@keyframes auraOrbitC {
+  0% { transform: translate(0%, 18%) scale(1.05); }
+  50% { transform: translate(8%, -15%) scale(1.22); }
+  100% { transform: translate(0%, 18%) scale(1.05); }
+}
+
+.aura-blob-a {
+  animation: auraOrbitA 22s ease-in-out infinite;
+}
+.aura-blob-b {
+  animation: auraOrbitB 28s ease-in-out infinite;
+}
+.aura-blob-c {
+  animation: auraOrbitC 18s ease-in-out infinite;
+}
+
+/* 音频波形跳动小动画 */
+@keyframes eqBounce {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+.eq-bar-1 { animation: eqBounce 0.72s ease-in-out infinite; }
+.eq-bar-2 { animation: eqBounce 0.56s ease-in-out 0.18s infinite; }
+.eq-bar-3 { animation: eqBounce 0.84s ease-in-out 0.32s infinite; }
