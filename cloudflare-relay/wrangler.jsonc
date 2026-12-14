@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aura-music-relay",
+  "main": "worker.js",
+  "compatibility_date": "2025-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*",
+      "/health",
+      "/audius/*"
+    ]
+  },
+  // 如需绑定自定义域名，取消下方注释并替换为你的域名
+  // "routes": [
+  //   {
+  //     "pattern": "music.example.com",
+  //     "zone_name": "example.com",
+  //     "custom_domain": true
+  //   }
+  // ],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}
